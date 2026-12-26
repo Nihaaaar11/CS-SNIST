@@ -1,7 +1,7 @@
 /* app/page.module.css */
 .page {
   min-height: 100vh;
-  background: var(--bg);
+  background: var(--palette-gradient);
   color: var(--ink);
   display: flex;
   flex-direction: column;
@@ -25,19 +25,6 @@
   font-size: 1.05rem;
   font-weight: 800;
   letter-spacing: -0.03em;
-}
-
-.statusChip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
-  border-radius: var(--r-pill);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--ink-2);
 }
 
 .shell {
@@ -224,7 +211,7 @@
   transition: background 0.15s ease, color 0.15s ease;
 }
 .roleActive .roleIcon {
-  background: #27272a;
+  background: var(--dark-surface);
   color: var(--yellow);
 }
 

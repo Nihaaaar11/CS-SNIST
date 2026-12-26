@@ -1,7 +1,7 @@
 /* app/farmer/farmer.module.css */
 .page {
   min-height: 100vh;
-  background: var(--bg);
+  background: var(--palette-gradient);
   padding-bottom: 96px;
 }
 
@@ -168,7 +168,7 @@
   font-size: 0.72rem;
   font-weight: 700;
 }
-.stage0 { background: var(--yellow-soft); color: #713f12; }
+.stage0 { background: var(--yellow-soft); color: var(--amber); }
 .stage1 { background: var(--blue-soft); color: var(--blue); }
 .stage2 { background: var(--green-soft); color: var(--green-dark); }
 

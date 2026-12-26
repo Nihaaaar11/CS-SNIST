@@ -1,7 +1,7 @@
 /* app/customer/customer.module.css */
 .page {
   min-height: 100vh;
-  background: var(--bg);
+  background: var(--palette-gradient);
   padding-bottom: 110px;
 }
 .page[data-cart] ~ :global(.switch-role) {
@@ -62,7 +62,7 @@
   padding: 2px 7px;
   border-radius: var(--r-xs);
   background: var(--yellow-soft);
-  color: #713f12;
+  color: var(--amber);
   font-size: 0.68rem;
   font-weight: 700;
 }
@@ -361,7 +361,7 @@
   transition: background 0.15s ease, color 0.15s ease;
 }
 .autoLink:hover {
-  background: #e6e7e2;
+  background: var(--border);
 }
 .autoLinkOn {
   background: var(--green-soft);
@@ -456,7 +456,7 @@
   width: 44px;
   height: 26px;
   border-radius: var(--r-pill);
-  background: #d4d4d0;
+  background: var(--border-strong);
   transition: background 0.2s ease;
 }
 .switch::after {

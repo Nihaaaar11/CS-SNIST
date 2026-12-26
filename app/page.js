@@ -22,7 +22,7 @@ const ROLES = [
     short: "Order & automate",
     summary: "Browse fresh harvests, set weekly drops, track your truck-to-door order.",
     path: "/customer",
-    accent: "#0c831f",
+    accent: "var(--green)",
     Icon: BagIcon,
   },
   {
@@ -31,7 +31,7 @@ const ROLES = [
     short: "List & get paid",
     summary: "Log daily harvest, share 4-digit pickup OTP, receive instant payout.",
     path: "/farmer",
-    accent: "#b45309",
+    accent: "var(--amber)",
     Icon: SproutIcon,
   },
   {
@@ -40,7 +40,7 @@ const ROLES = [
     short: "Route & OTP pickup",
     summary: "Follow farm route stops, verify crate counts and release farmer payment.",
     path: "/truck",
-    accent: "#111110",
+    accent: "var(--dark)",
     Icon: TruckIcon,
   },
   {
@@ -49,7 +49,7 @@ const ROLES = [
     short: "Last-mile drops",
     summary: "Collect orders straight off the truck and deliver to customer doors.",
     path: "/delivery",
-    accent: "#1d4ed8",
+    accent: "var(--blue)",
     Icon: BikeIcon,
   },
 ];
@@ -88,10 +88,6 @@ export default function HomePage() {
         <div className={styles.brand}>
           <BrandMark size={28} />
           <span>FarmDirect</span>
-        </div>
-        <div className={styles.statusChip}>
-          <span className="live-dot" />
-          <span>Route TS-09-TR-4421 live</span>
         </div>
       </header>
 

@@ -1,48 +1,74 @@
 /* styles/globals.css */
 :root {
-  /* Neutrals (Uber / Blinkit crisp paper system) */
-  --bg: #f6f6f3;
-  --surface: #ffffff;
-  --surface-subtle: #f1f2ee;
-  --ink: #111110;
-  --ink-2: #3f3f46;
-  --muted: #66666e;
-  --border: #e4e4e0;
-  --border-strong: #cfcfc9;
+  /* Primary site gradient (user palette) */
+  --palette-gradient: linear-gradient(
+    45deg in oklch,
+    oklch(93.31% 0.0262 28.13) 0.0%,
+    oklch(94.39% 0.0306 46.44) 5.0%,
+    oklch(95.92% 0.0311 72.45) 10.0%,
+    oklch(97.31% 0.0433 95.10) 15.0%,
+    oklch(98.09% 0.0533 105.76) 20.0%,
+    oklch(98.50% 0.0582 108.37) 25.0%,
+    oklch(98.71% 0.0619 107.61) 30.0%,
+    oklch(98.87% 0.0584 107.48) 35.0%,
+    oklch(98.94% 0.0505 106.89) 40.0%,
+    oklch(98.91% 0.0423 105.51) 45.0%,
+    oklch(98.82% 0.0391 104.23) 50.0%,
+    oklch(98.80% 0.0542 107.82) 55.0%,
+    oklch(98.75% 0.0473 112.72) 60.0%,
+    oklch(98.32% 0.0398 107.22) 65.0%,
+    oklch(97.18% 0.0247 78.76) 70.0%,
+    oklch(95.42% 0.0169 28.39) 75.0%,
+    oklch(93.41% 0.0077 337.09) 80.0%,
+    oklch(91.48% 0.0117 305.55) 85.0%,
+    oklch(89.33% 0.0331 293.30) 90.0%,
+    oklch(87.27% 0.0605 290.40) 95.0%,
+    oklch(85.83% 0.0744 288.79) 100.0%
+  );
 
-  /* Dark app chrome (Uber Driver / Rapido Captain) */
-  --dark: #09090b;
-  --dark-surface: #141417;
-  --dark-border: #27272a;
-  --dark-muted: #a1a1aa;
+  /* Harmonized warm cream / blush / lavender neutrals */
+  --bg: oklch(97.6% 0.018 98);
+  --surface: oklch(99.5% 0.008 102);
+  --surface-subtle: oklch(95.5% 0.022 98);
+  --ink: oklch(20% 0.038 288);
+  --ink-2: oklch(34% 0.032 288);
+  --muted: oklch(49% 0.026 288);
+  --border: oklch(88% 0.022 290);
+  --border-strong: oklch(80% 0.032 289);
 
-  /* Functional accents */
-  --green: #0c831f;
-  --green-dark: #086617;
-  --green-soft: #e9f5eb;
-  --yellow: #facc15;
-  --yellow-soft: #fef9c3;
-  --amber: #b45309;
-  --amber-soft: #fff7ed;
-  --blue: #1d4ed8;
-  --blue-soft: #eff6ff;
-  --red: #dc2626;
-  --red-soft: #fef2f2;
+  /* Deep twilight indigo chrome (anchored to palette 288° stop) */
+  --dark: oklch(19% 0.046 288);
+  --dark-surface: oklch(25% 0.046 288);
+  --dark-border: oklch(33% 0.042 289);
+  --dark-muted: oklch(78% 0.034 290);
+
+  /* Functional accents tuned to palette hues */
+  --green: oklch(46% 0.13 148);
+  --green-dark: oklch(38% 0.12 148);
+  --green-soft: oklch(94.5% 0.045 148);
+  --yellow: oklch(90% 0.11 104);
+  --yellow-soft: oklch(96.5% 0.052 104);
+  --amber: oklch(49% 0.125 38);
+  --amber-soft: oklch(93.8% 0.036 38);
+  --blue: oklch(45% 0.135 289);
+  --blue-soft: oklch(92.5% 0.042 290);
+  --red: oklch(49% 0.17 25);
+  --red-soft: oklch(94% 0.032 25);
 
   /* Typography */
   --font-sans: var(--font-jakarta), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Shape & Elevation (restrained, flat-first) */
+  /* Shape & Elevation */
   --r-xs: 6px;
   --r-sm: 10px;
   --r-md: 14px;
   --r-lg: 20px;
   --r-pill: 999px;
-  --shadow-xs: 0 1px 2px rgba(17, 17, 16, 0.05);
-  --shadow-sm: 0 2px 8px rgba(17, 17, 16, 0.06);
-  --shadow-md: 0 10px 30px rgba(17, 17, 16, 0.12);
-  --shadow-lg: 0 20px 50px rgba(17, 17, 16, 0.18);
+  --shadow-xs: 0 1px 2px oklch(20% 0.04 288 / 0.06);
+  --shadow-sm: 0 3px 10px oklch(20% 0.04 288 / 0.07);
+  --shadow-md: 0 10px 30px oklch(20% 0.045 288 / 0.13);
+  --shadow-lg: 0 20px 50px oklch(20% 0.045 288 / 0.18);
 
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -60,7 +86,8 @@ html {
 }
 
 body {
-  background: var(--bg);
+  background: var(--palette-gradient);
+  background-attachment: fixed;
   color: var(--ink);
   font-family: var(--font-sans);
   line-height: 1.45;
@@ -158,7 +185,7 @@ img { display: block; max-width: 100%; }
   border-radius: var(--r-pill);
   background: var(--dark);
   color: #fff;
-  border: 1px solid #2a2a2e;
+  border: 1px solid var(--dark-border);
   box-shadow: var(--shadow-md);
   font-size: 0.8125rem;
   font-weight: 600;
@@ -166,7 +193,7 @@ img { display: block; max-width: 100%; }
   transition: transform 0.15s var(--ease-snap), background 0.15s ease;
 }
 .switch-role:hover {
-  background: #1f1f23;
+  background: var(--dark-surface);
   transform: translateY(-1px);
 }
 .switch-role:active {
