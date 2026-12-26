@@ -34,6 +34,28 @@
   gap: 12px;
 }
 
+.hudTitleGroup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.backBtn {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--dark-border);
+  background: var(--dark-surface);
+  color: #fff;
+  transition: background 0.15s ease;
+}
+.backBtn:hover {
+  background: var(--dark-border);
+}
+
 .roleEyebrow {
   display: block;
   font-size: 0.65rem;

@@ -2,9 +2,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import * as api from "../../lib/api";
 import { products } from "../../lib/mockData";
 import {
+  ArrowLeftIcon,
   ArrowRightIcon,
   CheckIcon,
   ClockIcon,
@@ -227,19 +229,24 @@ export default function DeliveryPage() {
       <main className={s.app}>
         <header className={s.hud}>
           <div className={s.hudTop}>
-            <div>
-              <span className={s.roleEyebrow}>LAST-MILE RIDER</span>
-              <button
-                type="button"
-                role="switch"
-                aria-checked={online}
-                aria-label="Online"
-                className={`${s.dutyPill} ${online ? s.dutyOn : ""}`}
-                onClick={() => setOnline(!online)}
-              >
-                <span className={online ? "live-dot" : s.offDot} />
-                <span>{online ? "ONLINE" : "OFFLINE"}</span>
-              </button>
+            <div className={s.hudTitleGroup}>
+              <Link href="/" className={s.backBtn} aria-label="Back to home">
+                <ArrowLeftIcon size={18} />
+              </Link>
+              <div>
+                <span className={s.roleEyebrow}>LAST-MILE RIDER</span>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={online}
+                  aria-label="Online"
+                  className={`${s.dutyPill} ${online ? s.dutyOn : ""}`}
+                  onClick={() => setOnline(!online)}
+                >
+                  <span className={online ? "live-dot" : s.offDot} />
+                  <span>{online ? "ONLINE" : "OFFLINE"}</span>
+                </button>
+              </div>
             </div>
             <div className={s.earnBox}>
               <small>Today&apos;s earnings</small>

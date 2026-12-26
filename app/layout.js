@@ -1,7 +1,5 @@
 // app/layout.js
-import Link from "next/link";
 import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
-import { SwitchIcon } from "../components/Icons";
 import "../styles/globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -27,7 +25,7 @@ export const viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#161426",
+  themeColor: "#d9c3e2ff",
 };
 
 export default function RootLayout({ children }) {
@@ -35,10 +33,6 @@ export default function RootLayout({ children }) {
     <html lang="en" className={`${jakarta.variable} ${jetbrains.variable}`}>
       <body>
         {children}
-        <Link href="/" className="switch-role">
-          <SwitchIcon size={14} />
-          Switch role
-        </Link>
       </body>
     </html>
   );

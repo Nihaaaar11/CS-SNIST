@@ -2,9 +2,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import * as api from "../../lib/api";
 import { farmers } from "../../lib/mockData";
 import {
+  ArrowLeftIcon,
   ArrowRightIcon,
   BackspaceIcon,
   BikeIcon,
@@ -173,11 +175,16 @@ export default function TruckPage() {
       <main className={s.app}>
         <header className={s.hud}>
           <div className={s.hudTop}>
-            <div>
-              <span className={s.roleEyebrow}>TRUCK DISPATCH</span>
-              <div className={s.plateRow}>
-                <span className={`mono ${s.plate}`}>{route?.vehicle || "TS 09 TR 4421"}</span>
-                <span className={s.driverName}>{route?.driver || "Loading…"}</span>
+            <div className={s.hudTitleGroup}>
+              <Link href="/" className={s.backBtn} aria-label="Back to home">
+                <ArrowLeftIcon size={18} />
+              </Link>
+              <div>
+                <span className={s.roleEyebrow}>TRUCK DISPATCH</span>
+                <div className={s.plateRow}>
+                  <span className={`mono ${s.plate}`}>{route?.vehicle || "TS 09 TR 4421"}</span>
+                  <span className={s.driverName}>{route?.driver || "Loading…"}</span>
+                </div>
               </div>
             </div>
             <button

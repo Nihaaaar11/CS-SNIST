@@ -2,10 +2,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import * as api from "../../lib/api";
 import { farmers } from "../../lib/mockData";
 import { ProduceArt } from "../../components/ProduceArt";
+import { FarmerAiCall } from "../../components/FarmerAiCall";
 import {
+  ArrowLeftIcon,
   CheckIcon,
   ClockIcon,
   PlusIcon,
@@ -296,10 +299,15 @@ export default function FarmerPage() {
       <header className={s.hero}>
         <div className={s.heroInner}>
           <div className={s.heroRow}>
-            <div>
-              <span className={s.eyebrow}>FARMER LEDGER</span>
-              <h1>{farmer.farm}</h1>
-              <p>{farmer.name} · {farmer.village}</p>
+            <div className={s.heroTitleGroup}>
+              <Link href="/" className={s.backBtn} aria-label="Back to home">
+                <ArrowLeftIcon size={18} />
+              </Link>
+              <div>
+                <span className={s.eyebrow}>FARMER LEDGER</span>
+                <h1>{farmer.farm}</h1>
+                <p>{farmer.name} · {farmer.village}</p>
+              </div>
             </div>
             <button type="button" className={s.addBtn} onClick={() => setModal(true)}>
               <PlusIcon size={17} /> Log harvest
@@ -346,7 +354,7 @@ export default function FarmerPage() {
             {listings.map((l) => (
               <div key={l.id} className={s.ledgerRow}>
                 <div className={s.thumb}>
-                  <ProduceArt id={l.id} name={l.name} size={36} />
+                  <ProduceArt id={l.id} name={l.name} image={l.image} />
                 </div>
                 <div className={s.grow}>
                   <b>{l.name}</b>
@@ -383,6 +391,8 @@ export default function FarmerPage() {
           </div>
         </section>
       </div>
+
+      <FarmerAiCall />
 
       {modal && <HarvestModal listings={listings} onClose={() => setModal(false)} onSave={saveHarvest} />}
     </main>

@@ -9,7 +9,6 @@ import {
   BagIcon,
   BikeIcon,
   BrandMark,
-  ShieldCheckIcon,
   SproutIcon,
   TruckIcon,
 } from "../components/Icons";
@@ -45,7 +44,7 @@ const ROLES = [
   },
   {
     id: "delivery",
-    label: "Gig Worker",
+    label: "Deliver Boy",
     short: "Last-mile drops",
     summary: "Collect orders straight off the truck and deliver to customer doors.",
     path: "/delivery",
@@ -119,26 +118,11 @@ export default function HomePage() {
               </li>
             ))}
           </ol>
-
-          <div className={styles.metrics}>
-            <div className={styles.metric}>
-              <strong className="mono">0</strong>
-              <span>Godowns or hubs</span>
-            </div>
-            <div className={styles.metric}>
-              <strong className="mono">3</strong>
-              <span>Active farm stops</span>
-            </div>
-            <div className={styles.metric}>
-              <strong className="mono">100%</strong>
-              <span>OTP-verified payouts</span>
-            </div>
-          </div>
         </section>
 
         <section className={styles.panel} aria-label="Sign in">
           <div className={styles.panelHead}>
-            <h2>Choose your workspace</h2>
+            <h2>Who</h2>
             <p>{role.summary}</p>
           </div>
 
@@ -186,7 +170,6 @@ export default function HomePage() {
             <button
               type="submit"
               className={styles.submit}
-              style={{ "--role-accent": role.accent }}
               disabled={busy}
             >
               {busy ? "Signing in…" : `Continue as ${role.label}`}
@@ -206,25 +189,6 @@ export default function HomePage() {
             <span>Open {role.label} demo</span>
             <ArrowRightIcon size={16} />
           </button>
-
-          <div className={styles.quickBar}>
-            <span className={styles.quickLabel}>
-              <ShieldCheckIcon size={13} />
-              Quick jump
-            </span>
-            <div className={styles.quickLinks}>
-              {ROLES.map((r) => (
-                <button
-                  key={r.id}
-                  type="button"
-                  className={styles.quickLink}
-                  onClick={() => router.push(r.path)}
-                >
-                  {r.label === "Truck Driver" ? "Truck" : r.label === "Gig Worker" ? "Rider" : r.label}
-                </button>
-              ))}
-            </div>
-          </div>
         </section>
       </div>
     </main>

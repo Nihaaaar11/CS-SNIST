@@ -2,10 +2,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import * as api from "../../lib/api";
 import { farmers } from "../../lib/mockData";
 import { ProduceArt } from "../../components/ProduceArt";
 import {
+  ArrowLeftIcon,
   ArrowRightIcon,
   BrandMark,
   CheckIcon,
@@ -68,7 +70,7 @@ function AutoModal({ product, existing, onClose, onSave }) {
       <div className={s.modal} role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
         <div className={s.modalHead}>
           <div className={s.modalThumb}>
-            <ProduceArt id={product.id} name={product.name} size={46} />
+            <ProduceArt id={product.id} name={product.name} image={product.image} />
           </div>
           <div className={s.grow}>
             <h2>{product.name}</h2>
@@ -227,6 +229,9 @@ export default function CustomerPage() {
       <header className={s.header}>
         <div className={s.headerInner}>
           <div className={s.brandRow}>
+            <Link href="/" className={s.backBtn} aria-label="Back to home">
+              <ArrowLeftIcon size={18} />
+            </Link>
             <div className={s.brandLogo}>
               <BrandMark size={28} />
             </div>
@@ -305,7 +310,7 @@ export default function CustomerPage() {
                 return (
                   <article key={p.id} className={s.product}>
                     <div className={s.artBox}>
-                      <ProduceArt id={p.id} name={p.name} size={102} />
+                      <ProduceArt id={p.id} name={p.name} image={p.image} />
                       {off > 0 && <span className={`mono ${s.discount}`}>{off}% OFF</span>}
                     </div>
                     <div className={s.metaLine}>
@@ -362,7 +367,7 @@ export default function CustomerPage() {
               return (
                 <article key={sub.id} className={`${s.subCard} ${sub.active ? "" : s.paused}`}>
                   <div className={s.subArt}>
-                    <ProduceArt id={p.id} name={p.name} size={52} />
+                    <ProduceArt id={p.id} name={p.name} image={p.image} />
                   </div>
                   <div className={s.grow}>
                     <div className={s.subTitleRow}>
@@ -474,7 +479,7 @@ export default function CustomerPage() {
                   {items.map((i) => (
                     <div key={i.id} className={s.lineItem}>
                       <div className={s.miniArt}>
-                        <ProduceArt id={i.id} name={i.name} size={36} />
+                        <ProduceArt id={i.id} name={i.name} image={i.image} />
                       </div>
                       <div className={s.grow}>
                         <b>{i.name}</b>
