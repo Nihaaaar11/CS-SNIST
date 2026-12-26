@@ -6,7 +6,8 @@ import { ConversationProvider, useConversation } from "@elevenlabs/react";
 import { MicIcon, MicOffIcon, PhoneIcon, PhoneOffIcon, XIcon } from "./Icons";
 import s from "./FarmerAiCall.module.css";
 
-const ENV_AGENT_ID = (process.env.NEXT_PUBLIC_ELEVENLABS_AGENT_ID || "").trim();
+const DEFAULT_PUBLIC_AGENT_ID = "agent_2401mart1vbxed7b2fdwvb5df4zt";
+const ENV_AGENT_ID = (process.env.NEXT_PUBLIC_ELEVENLABS_AGENT_ID || DEFAULT_PUBLIC_AGENT_ID).trim();
 
 function formatDuration(sec) {
   const m = String(Math.floor(sec / 60)).padStart(2, "0");
