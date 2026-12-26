@@ -1,7 +1,7 @@
 /* app/delivery/delivery.module.css */
 .stage {
   min-height: 100vh;
-  background: var(--palette-gradient);
+  background: transparent;
   display: flex;
   justify-content: center;
 }

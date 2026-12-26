@@ -88,15 +88,15 @@ function resolveImage(id, name = "", image = "") {
   return match ? match[1] : "/images/tomatoes.jpg";
 }
 
-export function ProduceArt({ id, name = "", image = "" }) {
+export function ProduceArt({ id, name = "", image = "", priority = false }) {
   const src = resolveImage(id, name, image);
 
   return (
     <img
       src={src}
       alt={name || "Fresh farm produce"}
-      loading="lazy"
-      decoding="async"
+      loading={priority ? "eager" : "lazy"}
+      decoding={priority ? "sync" : "async"}
       style={{
         width: "100%",
         height: "100%",

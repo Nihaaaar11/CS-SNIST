@@ -303,14 +303,14 @@ export default function CustomerPage() {
 
             <section className={s.grid}>
               {!shown && [1, 2, 3, 4, 5, 6].map((n) => <div key={n} className={`skeleton ${s.skel}`} />)}
-              {shown?.map((p) => {
+              {shown?.map((p, idx) => {
                 const mrp = p.mrp || Math.round(p.price * (1 + MARKET_MARKUP));
                 const off = Math.round(((mrp - p.price) / mrp) * 100);
                 const hasSub = subs.some((x) => x.productId === p.id);
                 return (
                   <article key={p.id} className={s.product}>
                     <div className={s.artBox}>
-                      <ProduceArt id={p.id} name={p.name} image={p.image} />
+                      <ProduceArt id={p.id} name={p.name} image={p.image} priority={idx < 8} />
                       {off > 0 && <span className={`mono ${s.discount}`}>{off}% OFF</span>}
                     </div>
                     <div className={s.metaLine}>

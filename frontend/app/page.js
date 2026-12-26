@@ -1,7 +1,8 @@
 // app/page.js
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { login } from "../lib/api";
 import {
@@ -63,7 +64,14 @@ export default function HomePage() {
   const router = useRouter();
   const [selectedId, setSelectedId] = useState("customer");
   const [busy, setBusy] = useState(false);
+  const [navigating, setNavigating] = useState(false);
   const [error, setError] = useState("");
+
+  // Prefetch all 4 role routes immediately so single click opens instantly
+  useEffect(() => {
+    ROLES.forEach((r) => router.prefetch(r.path));
+    setNavigating(false);
+  }, [router]);
 
   const role = ROLES.find((r) => r.id === selectedId) || ROLES[0];
 
@@ -181,14 +189,15 @@ export default function HomePage() {
             <span>or pitch mode</span>
           </div>
 
-          <button
-            type="button"
+          <Link
+            href={role.path}
+            prefetch
             className={styles.demoBtn}
-            onClick={() => router.push(role.path)}
+            onClick={() => setNavigating(true)}
           >
-            <span>Open {role.label} demo</span>
-            <ArrowRightIcon size={16} />
-          </button>
+            <span>{navigating ? `Opening ${role.label}…` : `Open ${role.label} demo`}</span>
+            {!navigating && <ArrowRightIcon size={16} />}
+          </Link>
         </section>
       </div>
     </main>

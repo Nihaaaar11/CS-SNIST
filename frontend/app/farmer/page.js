@@ -2,11 +2,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import * as api from "../../lib/api";
 import { farmers } from "../../lib/mockData";
 import { ProduceArt } from "../../components/ProduceArt";
-import { FarmerAiCall } from "../../components/FarmerAiCall";
+
+// Lazy-load the heavy ElevenLabs voice SDK so /farmer opens instantaneously
+const FarmerAiCall = dynamic(
+  () => import("../../components/FarmerAiCall").then((m) => m.FarmerAiCall),
+  { ssr: false }
+);
 import {
   ArrowLeftIcon,
   CheckIcon,

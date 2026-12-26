@@ -1,7 +1,7 @@
 /* app/customer/customer.module.css */
 .page {
   min-height: 100vh;
-  background: var(--palette-gradient);
+  background: transparent;
   padding-bottom: 110px;
 }
 

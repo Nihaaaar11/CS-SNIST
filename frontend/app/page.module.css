@@ -1,7 +1,7 @@
 /* app/page.module.css */
 .page {
   min-height: 100vh;
-  background: var(--palette-gradient);
+  background: transparent;
   color: var(--ink);
   display: flex;
   flex-direction: column;
