@@ -4,6 +4,16 @@
 import { useEffect, useRef, useState } from "react";
 import * as api from "../../lib/api";
 import { farmers } from "../../lib/mockData";
+import { ProduceArt } from "../../components/ProduceArt";
+import {
+  CheckIcon,
+  ClockIcon,
+  PlusIcon,
+  RefreshIcon,
+  ShieldCheckIcon,
+  TruckIcon,
+  XIcon,
+} from "../../components/Icons";
 import s from "./farmer.module.css";
 
 const farmer = farmers[0];
@@ -11,7 +21,8 @@ const DEMO = !process.env.NEXT_PUBLIC_API_URL;
 const CATEGORIES = ["Vegetables", "Fruits", "Dairy", "Leafy Greens", "Grains"];
 const SLOTS = ["5:00 – 7:00 AM", "7:00 – 9:00 AM", "4:00 – 6:00 PM"];
 const rupees = (n) => `₹${n.toLocaleString("en-IN")}`;
-const when = (d) => new Date(d).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+const when = (d) =>
+  new Date(d).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
 
 function CountUp({ value, format }) {
   const [shown, setShown] = useState(0);
@@ -21,7 +32,7 @@ function CountUp({ value, format }) {
     const start = performance.now();
     const from = shownRef.current;
     const tick = (now) => {
-      const t = Math.min(1, (now - start) / 800);
+      const t = Math.min(1, (now - start) / 600);
       const next = Math.round(from + (value - from) * (1 - (1 - t) ** 3));
       shownRef.current = next;
       setShown(next);
@@ -34,24 +45,29 @@ function CountUp({ value, format }) {
 }
 
 function HarvestModal({ listings, onClose, onSave }) {
-  const [closing, setClosing] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [form, setForm] = useState({ name: "", category: CATEGORIES[0], stockKg: "", price: "", readyBy: SLOTS[0] });
-  const field = (key) => ({ value: form[key], required: true, onChange: (e) => setForm({ ...form, [key]: e.target.value }) });
+  const field = (key) => ({
+    value: form[key],
+    required: true,
+    onChange: (e) => setForm({ ...form, [key]: e.target.value }),
+  });
 
   useEffect(() => {
-    const esc = (e) => e.key === "Escape" && setClosing(true);
+    const esc = (e) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", esc);
     return () => window.removeEventListener("keydown", esc);
-  }, []);
+  }, [onClose]);
 
   function changeName(e) {
     const name = e.target.value;
     const match = listings.find((l) => l.name.toLowerCase() === name.trim().toLowerCase());
-    setForm((f) => match
-      ? { ...f, name, category: match.category, stockKg: match.stockKg, price: match.price, readyBy: match.readyBy || f.readyBy }
-      : { ...f, name });
+    setForm((f) =>
+      match
+        ? { ...f, name, category: match.category, stockKg: match.stockKg, price: match.price, readyBy: match.readyBy || f.readyBy }
+        : { ...f, name }
+    );
   }
 
   async function submit(e) {
@@ -60,85 +76,148 @@ function HarvestModal({ listings, onClose, onSave }) {
     setError("");
     try {
       await onSave({ ...form, name: form.name.trim(), stockKg: Number(form.stockKg), price: Number(form.price) });
-      setClosing(true);
+      onClose();
     } catch {
-      setError("Harvest not saved. Check your connection and try again.");
+      setError("Could not save harvest. Please try again.");
     }
     setBusy(false);
   }
 
   return (
-    <div className={`${s.overlay} ${closing ? s.fadeOut : ""}`} onClick={() => setClosing(true)}>
-      <form
-        className={`${s.sheet} ${closing ? s.sheetOut : ""}`}
-        onSubmit={submit}
-        onClick={(e) => e.stopPropagation()}
-        onAnimationEnd={(e) => closing && e.target === e.currentTarget && onClose()}
-      >
-        <h2>Add / Update Harvest</h2>
-        <label>Product name
-          <input {...field("name")} onChange={changeName} list="listing-names" />
-        </label>
-        <datalist id="listing-names">{listings.map((l) => <option key={l.id} value={l.name} />)}</datalist>
-        <label>Category
-          <select {...field("category")}>{CATEGORIES.map((c) => <option key={c}>{c}</option>)}</select>
-        </label>
-        <div className={s.two}>
-          <label>Stock (kg)<input type="number" min="0" inputMode="decimal" {...field("stockKg")} /></label>
-          <label>Price (₹/kg)<input type="number" min="1" inputMode="decimal" {...field("price")} /></label>
+    <div className={s.overlay} onClick={onClose}>
+      <form className={s.sheet} onSubmit={submit} onClick={(e) => e.stopPropagation()}>
+        <div className={s.sheetHead}>
+          <h2>Log or update harvest</h2>
+          <button type="button" className={s.iconBtn} onClick={onClose} aria-label="Close">
+            <XIcon size={18} />
+          </button>
         </div>
-        <label>Ready by
-          <select {...field("readyBy")}>{SLOTS.map((x) => <option key={x}>{x}</option>)}</select>
+
+        <label className={s.field}>
+          <span>Product name</span>
+          <input {...field("name")} onChange={changeName} list="listing-names" placeholder="e.g. Tomatoes" />
         </label>
+        <datalist id="listing-names">
+          {listings.map((l) => <option key={l.id} value={l.name} />)}
+        </datalist>
+
+        <label className={s.field}>
+          <span>Category</span>
+          <select {...field("category")}>
+            {CATEGORIES.map((c) => <option key={c}>{c}</option>)}
+          </select>
+        </label>
+
+        <div className={s.two}>
+          <label className={s.field}>
+            <span>Available stock (kg)</span>
+            <input type="number" min="0" inputMode="decimal" {...field("stockKg")} placeholder="120" />
+          </label>
+          <label className={s.field}>
+            <span>Farm rate (₹/kg)</span>
+            <input type="number" min="1" inputMode="decimal" {...field("price")} placeholder="38" />
+          </label>
+        </div>
+
+        <label className={s.field}>
+          <span>Ready for pickup by</span>
+          <select {...field("readyBy")}>
+            {SLOTS.map((x) => <option key={x}>{x}</option>)}
+          </select>
+        </label>
+
         {error && <p role="alert" className={s.error}>{error}</p>}
-        <button className={`btn ${s.big}`} disabled={busy}>{busy ? "Saving…" : "Save harvest"}</button>
-        <button type="button" className={s.ghost} onClick={() => setClosing(true)}>Cancel</button>
+
+        <button type="submit" className="btn" disabled={busy}>
+          {busy ? "Saving…" : "Save harvest entry"}
+        </button>
       </form>
     </div>
   );
 }
 
-function Pickup({ stop, truck, onVerify, index }) {
+function PickupTicket({ stop, truck, onVerify }) {
   const stage = stop.status === "paid" ? 2 : stop.status === "verified" ? 1 : 0;
-  const labels = ["Awaiting Pickup", "OTP Verified & Payment Triggered", `Paid ${rupees(stop.amount)}`];
+  const labels = ["Awaiting pickup", "Payment triggered", "Paid"];
 
   return (
-    <article className={`card ${s.pickup}`} style={{ animationDelay: `${index * 0.1}s` }}>
-      <div className={s.row}>
-        <span className={s.truck}><span className="live-dot" /> Truck {truck.id}, ETA {stop.eta}</span>
-        <span key={stage} className={`${s.badge} ${s[`stage${stage}`]}`}>{labels[stage]}</span>
+    <article className={s.ticket}>
+      <div className={s.ticketTop}>
+        <div className={s.truckMeta}>
+          <TruckIcon size={16} />
+          <span className="mono">{truck.id}</span>
+          <span className={s.etaPill}>
+            <ClockIcon size={12} /> ETA {stop.eta}
+          </span>
+        </div>
+        <span className={`${s.statusPill} ${s[`stage${stage}`]}`}>{labels[stage]}</span>
       </div>
 
-      <div className={s.demand}>
-        <strong>{stop.weightKg} kg</strong>
-        <span>{rupees(stop.amount)}</span>
+      <div className={s.ticketSummary}>
+        <div>
+          <small>Total pickup load</small>
+          <strong className="mono">{stop.weightKg} kg</strong>
+        </div>
+        <div className={s.right}>
+          <small>Instant payout value</small>
+          <strong className={`mono ${s.money}`}>{rupees(stop.amount)}</strong>
+        </div>
       </div>
-      <ul>
-        {stop.demand?.map((d) => (
-          <li key={d.name}>
-            <b>{d.name}: {d.oneTimeKg + d.weeklyKg} kg</b>
-            <small>{d.oneTimeKg} kg one-time + {d.weeklyKg} kg weekly</small>
-          </li>
-        ))}
-      </ul>
 
-      {stage === 0 ? (
-        <div className={s.otp}>
-          <span>Pickup OTP</span>
-          <strong>{stop.otp}</strong>
-          <small>Share only after your produce is weighed and loaded</small>
-        </div>
-      ) : (
-        <div className={s.done}>
-          <svg className="checkmark" viewBox="0 0 52 52" width="56" height="56" aria-hidden="true">
-            <path d="M12 27l10 10 19-21" />
-          </svg>
-          <b>{stage === 1 ? "Sending your payment…" : "Money sent to your account"}</b>
-        </div>
+      {stop.demand?.length > 0 && (
+        <table className={s.table}>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>One-time</th>
+              <th>Weekly</th>
+              <th className={s.right}>Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            {stop.demand.map((d) => (
+              <tr key={d.name}>
+                <td><b>{d.name}</b></td>
+                <td className="mono">{d.oneTimeKg} kg</td>
+                <td className="mono">{d.weeklyKg} kg</td>
+                <td className={`mono ${s.right}`}><b>{d.oneTimeKg + d.weeklyKg} kg</b></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       )}
 
-      {DEMO && stage === 0 && (
-        <button className={`btn ${s.big}`} onClick={() => onVerify(stop)}>Demo: driver enters OTP</button>
+      <div className={s.tear} aria-hidden="true" />
+
+      {stage === 0 ? (
+        <div className={s.otpBlock}>
+          <div className={s.otpMeta}>
+            <span className={s.otpLabel}>
+              <ShieldCheckIcon size={15} /> Pickup OTP
+            </span>
+            <small>Share only after crates are weighed and loaded on the truck.</small>
+          </div>
+          <div className={s.otpDigits} aria-label={`Pickup OTP ${stop.otp}`}>
+            {String(stop.otp).split("").map((digit, i) => (
+              <span key={i} className={`mono ${s.digitBox}`}>{digit}</span>
+            ))}
+          </div>
+          {DEMO && (
+            <button type="button" className={s.demoBtn} onClick={() => onVerify(stop)}>
+              Simulate driver entering OTP
+            </button>
+          )}
+        </div>
+      ) : (
+        <div className={s.verifiedBox}>
+          <span className={s.verifiedIcon}>
+            <CheckIcon size={18} />
+          </span>
+          <div>
+            <b>{stage === 1 ? "OTP verified · Initiating transfer…" : `${rupees(stop.amount)} paid directly`}</b>
+            <small>Verified against route {truck.id}</small>
+          </div>
+        </div>
       )}
     </article>
   );
@@ -164,11 +243,10 @@ export default function FarmerPage() {
   const stops = route?.stops.filter((x) => x.farmerId === farmer.id) || [];
   const sum = (list, key) => list.reduce((n, x) => n + x[key], 0);
   const today = new Date().toDateString();
-  const stats = [
-    ["Today's orders", sum(stops, "weightKg"), (n) => `${n} kg`],
-    ["Pending pickup value", sum(stops.filter((x) => x.status === "pending"), "amount"), rupees],
-    ["Total paid today", sum(payouts.filter((p) => p.status === "paid" && new Date(p.date).toDateString() === today), "amount"), rupees],
-  ];
+
+  const totalLoad = sum(stops, "weightKg");
+  const pendingVal = sum(stops.filter((x) => x.status === "pending"), "amount");
+  const paidToday = sum(payouts.filter((p) => p.status === "paid" && new Date(p.date).toDateString() === today), "amount");
 
   const setStatus = (id, status) =>
     setRoute((r) => ({ ...r, stops: r.stops.map((x) => (x.id === id ? { ...x, status } : x)) }));
@@ -181,8 +259,11 @@ export default function FarmerPage() {
       setStatus(stop.id, "verified");
       const timer = setTimeout(() => {
         setStatus(stop.id, "paid");
-        setPayouts((p) => [{ id: `PAY-${stop.id}`, farmerId: farmer.id, amount: stop.amount, status: "paid", date: new Date().toISOString() }, ...p]);
-      }, 1800);
+        setPayouts((p) => [
+          { id: `PAY-${stop.id.toUpperCase()}`, farmerId: farmer.id, amount: stop.amount, status: "paid", date: new Date().toISOString() },
+          ...p,
+        ]);
+      }, 1500);
       timersRef.current.push(timer);
     } catch {
       setError("Verification failed. No payment was confirmed.");
@@ -193,9 +274,9 @@ export default function FarmerPage() {
     setRefreshing(true);
     const [data] = await Promise.all([
       api.getPayoutStatus(farmer.id),
-      new Promise((r) => setTimeout(r, 1200)),
+      new Promise((r) => setTimeout(r, 900)),
     ]);
-    setPayouts((current) => DEMO ? current.map((p) => ({ ...p, status: "paid" })) : data);
+    setPayouts((current) => (DEMO ? current.map((p) => ({ ...p, status: "paid" })) : data));
     setRefreshing(false);
   }
 
@@ -212,62 +293,96 @@ export default function FarmerPage() {
 
   return (
     <main className={s.page}>
-      <header className={s.header}>
-        <div>
-          <h1>{farmer.farm}</h1>
-          <p>{farmer.name}, {farmer.village}</p>
+      <header className={s.hero}>
+        <div className={s.heroInner}>
+          <div className={s.heroRow}>
+            <div>
+              <span className={s.eyebrow}>FARMER LEDGER</span>
+              <h1>{farmer.farm}</h1>
+              <p>{farmer.name} · {farmer.village}</p>
+            </div>
+            <button type="button" className={s.addBtn} onClick={() => setModal(true)}>
+              <PlusIcon size={17} /> Log harvest
+            </button>
+          </div>
+
+          <div className={s.kpiStrip}>
+            <div className={s.kpi}>
+              <small>Today&apos;s demand</small>
+              <strong className="mono"><CountUp value={totalLoad} format={(n) => `${n} kg`} /></strong>
+            </div>
+            <div className={s.kpi}>
+              <small>Pending pickup</small>
+              <strong className="mono"><CountUp value={pendingVal} format={rupees} /></strong>
+            </div>
+            <div className={s.kpi}>
+              <small>Paid today</small>
+              <strong className={`mono ${s.kpiGreen}`}><CountUp value={paidToday} format={rupees} /></strong>
+            </div>
+          </div>
         </div>
-        <button className={`btn ${s.big}`} onClick={() => setModal(true)}>+ Add harvest</button>
       </header>
 
-      <section className={s.stats}>
-        {stats.map(([label, value, format], i) => (
-          <div key={label} className={`card ${s.stat}`} style={{ animationDelay: `${i * 0.08}s` }}>
-            <small>{label}</small>
-            <strong><CountUp value={value} format={format} /></strong>
+      <div className={s.container}>
+        {error && <p role="alert" className={s.error}>{error}</p>}
+
+        <section className={s.section}>
+          <div className={s.sectionHead}>
+            <h2>Incoming pickup request</h2>
+            <span>Direct farm gate · No mandi middlemen</span>
           </div>
-        ))}
-      </section>
+          {!route && <div className={`skeleton ${s.skel}`} />}
+          {stops.map((stop) => (
+            <PickupTicket key={stop.id} stop={stop} truck={route} onVerify={verify} />
+          ))}
+        </section>
 
-      {error && <p role="alert" className={s.error}>{error}</p>}
-
-      <h2>Pickup requests</h2>
-      <section className={s.grid}>
-        {!route && <div className={`skeleton ${s.skel}`} />}
-        {stops.map((stop, i) => <Pickup key={stop.id} stop={stop} truck={route} onVerify={verify} index={i} />)}
-      </section>
-
-      <h2>My harvest</h2>
-      <section className={`card ${s.list}`}>
-        {listings.map((l) => (
-          <div key={l.id} className={s.row}>
-            <span>{l.emoji || "🌱"} <b>{l.name}</b><small>{l.stockKg} kg{l.readyBy && `, ready ${l.readyBy}`}</small></span>
-            <b>₹{l.price}/{l.unit || "kg"}</b>
+        <section className={s.section}>
+          <div className={s.sectionHead}>
+            <h2>Available harvest</h2>
+            <span>{listings.length} active items</span>
           </div>
-        ))}
-      </section>
+          <div className={s.ledger}>
+            {listings.map((l) => (
+              <div key={l.id} className={s.ledgerRow}>
+                <div className={s.thumb}>
+                  <ProduceArt id={l.id} name={l.name} size={36} />
+                </div>
+                <div className={s.grow}>
+                  <b>{l.name}</b>
+                  <small className="mono">{l.stockKg} kg{l.readyBy ? ` · Ready ${l.readyBy}` : ""}</small>
+                </div>
+                <b className={`mono ${s.rate}`}>₹{l.price}/{l.unit || "kg"}</b>
+              </div>
+            ))}
+          </div>
+        </section>
 
-      <div className={s.row}>
-        <h2>Payout history</h2>
-        <button className={s.ghost} disabled={refreshing} onClick={refresh}>
-          {DEMO ? "Simulate Payment Refresh" : "Refresh payments"}
-        </button>
+        <section className={s.section}>
+          <div className={s.sectionHead}>
+            <h2>Payout ledger</h2>
+            <button type="button" className={s.refreshBtn} disabled={refreshing} onClick={refresh}>
+              <RefreshIcon size={14} className={refreshing ? s.spin : ""} />
+              <span>{DEMO ? "Refresh payouts" : "Refresh"}</span>
+            </button>
+          </div>
+          <div className={s.ledger}>
+            {payouts.map((p) => (
+              <div key={p.id} className={s.ledgerRow}>
+                <div className={s.grow}>
+                  <b className="mono">{rupees(p.amount)}</b>
+                  <small>
+                    <span className="mono">{p.id}</span> · {when(p.date)}
+                  </small>
+                </div>
+                <span className={`${s.statusPill} ${p.status === "paid" ? s.stage2 : s.stage0}`}>
+                  {p.status === "paid" ? "Paid" : "Processing"}
+                </span>
+              </div>
+            ))}
+          </div>
+        </section>
       </div>
-      <section className={s.grid}>
-        {payouts.map((p) => refreshing ? (
-          <div key={p.id} className={`skeleton ${s.payoutSkel}`} />
-        ) : (
-          <div key={p.id} className={`card ${s.row} ${s.payout}`}>
-            <span>
-              <b>{rupees(p.amount)}</b>
-              <small>{p.status === "paid" ? "Verified" : "Started"} {when(p.date)}</small>
-            </span>
-            <span className={`${s.badge} ${p.status === "paid" ? s.stage2 : s.stage1}`}>
-              {p.status === "paid" ? "✓ Paid" : "Processing"}
-            </span>
-          </div>
-        ))}
-      </section>
 
       {modal && <HarvestModal listings={listings} onClose={() => setModal(false)} onSave={saveHarvest} />}
     </main>
