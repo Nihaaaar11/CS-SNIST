@@ -1,0 +1,59 @@
+/* app/farmer/farmer.module.css */
+.page { max-width: 900px; margin: 0 auto; padding: 16px 16px 100px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.page button { cursor: pointer; }
+.page h2 { font-size: 1.25rem; }
+.page small { display: block; color: var(--muted); }
+
+.header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.header p { color: var(--muted); }
+.big { min-height: 52px; font-size: 1.05rem; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.stat { animation: fadeInUp 0.5s var(--ease-out) backwards; transition: transform 0.25s var(--ease-out), box-shadow 0.25s; }
+.stat:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.stat strong { font-size: 2rem; font-variant-numeric: tabular-nums; color: var(--primary); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 12px; align-items: start; }
+.skel { height: 320px; }
+.pickup { display: grid; gap: 14px; animation: fadeInUp 0.5s var(--ease-out) backwards; }
+.row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.truck { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+
+.badge { padding: 4px 12px; border-radius: var(--radius-pill); font-size: 0.8rem; font-weight: 800; animation: scalePop 0.4s var(--ease-spring); }
+.stage0 { background: var(--amber-soft); color: #92400e; }
+.stage1 { background: #dbeafe; color: #1e40af; }
+.stage2 { background: var(--primary); color: #fff; }
+
+.demand { display: flex; justify-content: space-between; align-items: baseline; }
+.demand strong { font-size: 2rem; }
+.demand span { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
+.pickup ul { list-style: none; display: grid; gap: 6px; }
+
+.otp { padding: 16px; text-align: center; border: 3px solid var(--amber); border-radius: var(--radius-md); background: #fffbeb; animation: glow 2s ease-in-out infinite; }
+.otp span { font-weight: 800; }
+.otp strong { display: block; font-size: 3.6rem; line-height: 1.2; letter-spacing: 0.25em; padding-left: 0.25em; font-variant-numeric: tabular-nums; }
+.done { display: grid; justify-items: center; gap: 8px; padding: 16px; border-radius: var(--radius-md); background: var(--primary-soft); animation: scalePop 0.4s var(--ease-spring); }
+
+.list { display: grid; gap: 14px; }
+.payout { animation: fadeInUp 0.4s var(--ease-out) backwards; }
+.payout b { font-size: 1.3rem; }
+.payoutSkel { height: 92px; }
+.ghost { min-height: 48px; padding: 10px 16px; border: 1.5px solid var(--primary); border-radius: var(--radius-sm); background: var(--card); color: var(--primary); font-weight: 700; }
+.ghost:disabled { opacity: 0.5; }
+
+.overlay { position: fixed; inset: 0; z-index: 200; display: flex; align-items: flex-end; justify-content: center; background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(4px); animation: fadeIn 0.25s; }
+.sheet { width: min(520px, 100%); max-height: 92%; overflow-y: auto; display: grid; gap: 12px; padding: 20px 20px calc(20px + env(safe-area-inset-bottom, 0px)); border-radius: var(--radius-md) var(--radius-md) 0 0; background: var(--card); animation: sheetIn 0.35s var(--ease-out); }
+.sheet label { display: grid; gap: 4px; font-weight: 700; }
+.sheet input, .sheet select { width: 100%; min-height: 48px; padding: 10px 12px; font: inherit; border: 1.5px solid var(--border); border-radius: var(--radius-sm); background: var(--card); }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.fadeOut { animation: fadeIn 0.25s reverse forwards; }
+.sheetOut { animation: sheetOut 0.25s ease-in forwards; }
+.error { color: #b91c1c; font-weight: 700; }
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 4px rgba(245, 158, 11, 0.3); }
+  50% { box-shadow: 0 0 22px rgba(245, 158, 11, 0.65); }
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sheetIn { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes sheetOut { to { transform: translateY(100%); } }
