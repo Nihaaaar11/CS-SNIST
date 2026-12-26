@@ -26,7 +26,9 @@ function OtpModal({ stop, onClose, onSuccess }) {
   const [paid, setPaid] = useState(null);
   const refs = useRef([]);
 
-  useEffect(() => refs.current[0]?.focus(), []);
+  useEffect(() => {
+    refs.current[0]?.focus();
+  }, []);
 
   async function verify(otp) {
     setBusy(true);

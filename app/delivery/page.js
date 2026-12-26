@@ -93,7 +93,7 @@ export default function DeliveryPage() {
   const today = completed.filter((t) => new Date(t.deliveredAt).toDateString() === new Date().toDateString());
   const earnings = today.reduce((n, t) => n + t.payout, 0);
   const [active, ...queue] = pending;
-  const step = active ? FLOW.indexOf(active.status) : 0;
+  const step = active ? Math.max(0, FLOW.indexOf(active.status)) : 0;
 
   async function setStatus(id, status) {
     await api.updateDelivery(id, status);

@@ -1,7 +1,7 @@
 // app/farmer/page.js
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as api from "../../lib/api";
 import { farmers } from "../../lib/mockData";
 import s from "./farmer.module.css";
@@ -15,13 +15,16 @@ const when = (d) => new Date(d).toLocaleString("en-IN", { day: "numeric", month:
 
 function CountUp({ value, format }) {
   const [shown, setShown] = useState(0);
+  const shownRef = useRef(0);
   useEffect(() => {
     let frame;
     const start = performance.now();
-    const from = shown;
+    const from = shownRef.current;
     const tick = (now) => {
       const t = Math.min(1, (now - start) / 800);
-      setShown(Math.round(from + (value - from) * (1 - (1 - t) ** 3)));
+      const next = Math.round(from + (value - from) * (1 - (1 - t) ** 3));
+      shownRef.current = next;
+      setShown(next);
       if (t < 1) frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
@@ -148,11 +151,14 @@ export default function FarmerPage() {
   const [modal, setModal] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState("");
+  const timersRef = useRef([]);
 
   useEffect(() => {
     api.getTruckRoute().then(setRoute);
     api.getFarmerListings(farmer.id).then(setListings);
     api.getPayoutStatus(farmer.id).then(setPayouts);
+    const timers = timersRef.current;
+    return () => timers.forEach(clearTimeout);
   }, []);
 
   const stops = route?.stops.filter((x) => x.farmerId === farmer.id) || [];
@@ -173,10 +179,11 @@ export default function FarmerPage() {
       const res = await api.verifyPickupOtp(stop.id, stop.otp);
       if (!res.success) return setError(res.message);
       setStatus(stop.id, "verified");
-      setTimeout(() => {
+      const timer = setTimeout(() => {
         setStatus(stop.id, "paid");
         setPayouts((p) => [{ id: `PAY-${stop.id}`, farmerId: farmer.id, amount: stop.amount, status: "paid", date: new Date().toISOString() }, ...p]);
       }, 1800);
+      timersRef.current.push(timer);
     } catch {
       setError("Verification failed. No payment was confirmed.");
     }

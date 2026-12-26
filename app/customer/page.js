@@ -96,7 +96,12 @@ export default function CustomerPage() {
   }, [order, step]);
 
   const find = (id) => products?.find((p) => p.id === id);
-  const items = Object.entries(cart).map(([id, qty]) => ({ ...find(id), qty }));
+  const items = Object.entries(cart)
+    .map(([id, qty]) => {
+      const p = find(id);
+      return p ? { ...p, qty } : null;
+    })
+    .filter(Boolean);
   const count = items.reduce((n, i) => n + i.qty, 0);
   const subtotal = items.reduce((n, i) => n + i.price * i.qty, 0);
   const fee = subtotal >= 199 ? 0 : 25;
